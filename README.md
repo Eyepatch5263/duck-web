@@ -76,7 +76,7 @@ Services bind to `127.0.0.1` for an HTTPS/WSS reverse proxy (Caddy, Nginx, or Cl
 Set these in your Vercel project (Root Directory: `machine-coding/web`):
 
 - **Clerk**:
-  - `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`
+  - `CLERK_PUBLISHABLE_KEY`
   - `CLERK_SECRET_KEY`
 - **App Origin**:
   - `BUILDROUND_MODE=live`
