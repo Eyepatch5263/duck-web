@@ -1,5 +1,5 @@
 import { redirect, notFound } from "next/navigation";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { db } from "../../../lib/db";
 import { session } from "../../../lib/session";
 import { catalog } from "../../../lib/data";
@@ -39,13 +39,11 @@ export default async function Page({
         login: who.login,
         name: who.name,
         image: who.image,
-        spec:
-          id && catalog.some((item) => item.id === id)
-            ? readFileSync(
-                problemAssetsPath(id, "v1", "README.md"),
-                "utf8",
-              )
-            : "",
+        spec: (() => {
+          if (!id || !catalog.some((item) => item.id === id)) return "";
+          const p = problemAssetsPath(id, "v1", "README.md");
+          return existsSync(p) ? readFileSync(p, "utf8") : "";
+        })(),
       }}
     />
   );
