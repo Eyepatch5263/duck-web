@@ -6,20 +6,11 @@ import { promisify } from "node:util";
 import { files, languages, type Lang } from "../../../lib/data";
 import { problemAssetsPath } from "../../../lib/problem-assets";
 import type { LintDiagnostic } from "../../../lib/lsp-protocol";
+import { validOrigin } from "../../../lib/origin";
 import { session } from "../../../lib/session";
 
 const execFileAsync = promisify(execFile);
 const MAX_SOURCE_BYTES = 100_000;
-
-function validOrigin(request: Request) {
-  const origin = request.headers.get("origin");
-  const host = request.headers.get("host");
-  const expected =
-    (process.env.BUILDROUND_MODE ?? "demo") === "demo"
-      ? `http://${host}`
-      : process.env.APP_ORIGIN;
-  return Boolean(origin && expected && origin === expected);
-}
 
 function parseCompilerLines(output: string, pattern: RegExp): LintDiagnostic[] {
   const diagnostics: LintDiagnostic[] = [];

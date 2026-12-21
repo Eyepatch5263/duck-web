@@ -1,16 +1,7 @@
 import { db } from "../../../lib/db";
 import { isProblem, languages, type Lang } from "../../../lib/data";
+import { validOrigin } from "../../../lib/origin";
 import { session } from "../../../lib/session";
-
-function validOrigin(request: Request) {
-  const origin = request.headers.get("origin");
-  const host = request.headers.get("host");
-  const expected =
-    (process.env.BUILDROUND_MODE ?? "demo") === "demo"
-      ? `http://${host}`
-      : process.env.APP_ORIGIN;
-  return Boolean(origin && expected && origin === expected);
-}
 
 function validKey(
   problem: string | null,

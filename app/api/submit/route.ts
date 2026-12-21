@@ -1,20 +1,11 @@
 import { db } from "../../../lib/db";
 import { files, isProblem, languages, type Lang } from "../../../lib/data";
 import { executeInSandbox } from "../../../lib/runner";
+import { validOrigin } from "../../../lib/origin";
 import { session } from "../../../lib/session";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
-
-function validOrigin(request: Request) {
-  const origin = request.headers.get("origin");
-  const host = request.headers.get("host");
-  const expected =
-    (process.env.BUILDROUND_MODE ?? "demo") === "demo"
-      ? `http://${host}`
-      : process.env.APP_ORIGIN;
-  return Boolean(origin && expected && origin === expected);
-}
 
 export async function POST(request: Request) {
   if (
